@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מבשלים בקול - פרויקט סיכום</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <!-- מסך 1: התחברות -->
+        <div id="login-screen" class="screen">
+            <h1>כניסה למערכת</h1>
+            <input type="text" id="username" placeholder="שם משתמש (admin)">
+            <input type="password" id="password" placeholder="סיסמה (1234)">
+            <button onclick="login()">התחבר</button>
+            <p id="login-msg" class="error"></p>
+            <!-- כפתור עזר לאיפוס אם נתקעים -->
+            <button onclick="resetSystem()" style="background:gray; margin-top:20px; font-size:0.8em">אפס נתונים (למקרה של תקלה)</button>
+        </div>
+
+        <!-- מסך 2: רשימת מתכונים -->
+        <div id="list-screen" class="screen hidden">
+            <header>
+                <button onclick="logout()">יציאה</button>
+                <h2>המתכונים שלי</h2>
+                <button onclick="showScreen('settings-screen')">הגדרות</button>
+            </header>
+            
+            <div class="controls">
+                <input type="text" id="search-box" placeholder="חיפוש מתכון..." oninput="filterRecipes()">
+            </div>
+
+            <div id="recipes-container" class="recipes-grid">
+                <!-- כאן המתכונים יופיעו דינמית -->
+            </div>
+
+            <div class="add-recipe-section">
+                <h3>הוסף מתכון חדש</h3>
+                <input type="text" id="new-title" placeholder="שם המתכון">
+                <input type="text" id="new-image" placeholder="קישור לתמונה (URL) - אופציונלי">
+                <textarea id="new-ingredients" placeholder="רכיבים (מופרדים בפסיק)"></textarea>
+                <textarea id="new-instructions" placeholder="הוראות הכנה (כל שורה היא שלב)"></textarea>
+                <button onclick="addRecipe()">הוסף +</button>
+            </div>
+        </div>
+
+        <!-- מסך 3: הגדרות -->
+        <div id="settings-screen" class="screen hidden">
+            <h2>הגדרות אישיות</h2>
+            <div class="setting-item">
+                <label>מצב כהה:</label>
+                <input type="checkbox" id="dark-mode-toggle">
+            </div>
+            <div class="setting-item">
+                <label>זמן המתנה בין שורות (שניות):</label>
+                <input type="number" id="speech-delay" value="2" min="0" max="10">
+            </div>
+            <button onclick="saveSettings()">שמור וסגור</button>
+        </div>
+
+        <!-- מסך 4: תצוגת מתכון והקראה -->
+        <div id="recipe-view-screen" class="screen hidden">
+            <header>
+                <button onclick="showScreen('list-screen'); stopSpeaking()">חזור</button>
+                <h2 id="view-title">שם המתכון</h2>
+            </header>
+            
+            <img id="view-image" src="" alt="תמונת מתכון" class="recipe-main-image">
+
+            <div class="recipe-content">
+                <h3>רכיבים:</h3>
+                <p id="view-ingredients"></p>
+                
+                <h3>הוראות הכנה:</h3>
+                <ul id="view-instructions"></ul>
+            </div>
+
+            <div class="audio-controls">
+                <button class="btn-primary" onclick="startSpeaking()">▶ התחל הקראה</button>
+                <button class="btn-danger" onclick="stopSpeaking()">⏹ עצור</button>
+            </div>
+            <div id="speaking-status"></div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>

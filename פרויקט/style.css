@@ -1,0 +1,120 @@
+:root {
+    --bg-color: #f4f4f9;
+    --text-color: #333;
+    --card-bg: #fff;
+    --primary: #6c5ce7;
+    --secondary: #a29bfe;
+}
+
+body.dark-mode {
+    --bg-color: #2d3436;
+    --text-color: #dfe6e9;
+    --card-bg: #636e72;
+    --primary: #fdcb6e;
+    --secondary: #ffeaa7;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    direction: rtl;
+    margin: 0;
+    padding: 20px;
+    transition: background 0.3s;
+}
+
+.screen {
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.hidden {
+    display: none;
+}
+
+input, textarea, button {
+    display: block;
+    width: 100%;
+    margin-bottom: 15px;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+button {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+.btn-danger { background-color: #ff7675; }
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--secondary);
+}
+
+/* עיצוב כרטיסיית מתכון עם תמונה */
+.recipe-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border: 1px solid #eee;
+    padding: 10px;
+    margin-bottom: 10px;
+    background: rgba(0,0,0,0.02);
+    cursor: pointer;
+    transition: transform 0.2s;
+    border-radius: 8px;
+}
+
+.recipe-card:hover {
+    transform: scale(1.02);
+    background: var(--secondary);
+}
+
+.recipe-card img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid var(--secondary);
+}
+
+.recipe-card span {
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+/* תמונה ראשית במסך מתכון */
+.recipe-main-image {
+    width: 100%;
+    max-height: 250px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border: 2px solid var(--secondary);
+    display: none; /* מוסתר כברירת מחדל עד שיש תמונה */
+}
+
+.highlight {
+    background-color: yellow;
+    color: black;
+}
+.error { color: red; }
